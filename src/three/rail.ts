@@ -16,6 +16,8 @@ export const rail = {
   lastInput: 0,
   /** time (s) a 360° spin of the centre garment started, or -1 */
   spinStart: -1,
+  /** camera distance, used to turn side garments edge-on to the viewer */
+  camDist: 10,
 };
 
 export function wrapOffset(i: number, pos: number, n: number) {

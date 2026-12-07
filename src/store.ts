@@ -78,6 +78,8 @@ export function cartTotals(cart: CartLine[]) {
 
 const reducedMotion =
   typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+// ?autoplay=0 starts with auto-play paused (handy for demos and screenshots)
+const autoplayParam = typeof location !== 'undefined' ? new URLSearchParams(location.search).get('autoplay') : null;
 
 export const useStore = create<State>()(
   persist(
@@ -89,7 +91,7 @@ export const useStore = create<State>()(
       sizeGuide: false,
       cartOpen: false,
       view: 'shop',
-      autoplay: !reducedMotion,
+      autoplay: autoplayParam === '0' ? false : !reducedMotion,
       cart: [],
       wishlist: [],
       lastOrder: null,

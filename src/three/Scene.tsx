@@ -11,8 +11,8 @@ import { centerIndex, goTo, rail, step, wrapOffset } from './rail';
 import { signTexture, woodTexture } from './textures';
 
 export const RAIL_Y = 1.3;
-const FLOOR_Y = -1.75;
-const SIDE_ROT = 1.22;
+const FLOOR_Y = -2.05;
+const G = 1.12; // global garment scale
 
 /** horizontal layout of an item at offset o from the centre */
 export function layout(o: number, narrow: boolean) {
@@ -20,11 +20,14 @@ export function layout(o: number, narrow: boolean) {
   const s = Math.sign(o);
   const sp = narrow ? 0.62 : 0.8;
   const gap = narrow ? 0.62 : 0.72;
+  const x = o * sp + s * gap * a;
+  // side pieces turn (almost) edge-on to the camera, showing a sliver of the front
+  const edge = Math.PI / 2 + Math.atan(Math.abs(x) / rail.camDist) - 0.3;
   return {
-    x: o * sp + s * gap * a,
-    z: 0.55 * (1 - a),
-    rotY: -s * a * SIDE_ROT,
-    scale: 1 + 0.22 * (1 - a),
+    x,
+    z: 0.3 * (1 - a),
+    rotY: -s * a * edge,
+    scale: G * (1 + 0.2 * (1 - a)),
   };
 }
 
@@ -59,8 +62,12 @@ function CameraRig() {
     const cam = camera as THREE.PerspectiveCamera;
     const t = Math.tan(THREE.MathUtils.degToRad(cam.fov / 2));
     const narrow = aspect < 0.8;
-    const dist = Math.max(8, (narrow ? 1.35 : 3.3) / (t * aspect));
-    const y = narrow ? 0.05 : 0.1;
+    // fit ~9 garments across on desktop, the centre piece + neighbours on phones
+    const dist = Math.max(narrow ? 8 : 9, (narrow ? 1.45 : 4.4) / (t * aspect));
+    const half = dist * t;
+    // keep the rail ~21% from the top of the screen
+    const y = RAIL_Y - half * (narrow ? 0.44 : 0.58);
+    rail.camDist = dist;
     cam.position.set(0, y, dist);
     cam.lookAt(0, y, 0);
     cam.updateProjectionMatrix();
@@ -90,15 +97,16 @@ function Sign({ narrow }: { narrow: boolean }) {
     if (!ref.current || reduced) return;
     ref.current.rotation.z = Math.sin(clock.elapsedTime * 0.8) * 0.012;
   });
-  const y = RAIL_Y + 0.6;
+  // pivot high above the board so it swings like a hanging sign
+  const boardY = RAIL_Y + 0.78;
   return (
-    <group ref={ref} position={[0, y + 0.9, 0.05]} scale={narrow ? 0.9 : 1}>
+    <group ref={ref} position={[0, boardY + 1.2, -0.3]} scale={narrow ? 0.8 : 0.9}>
       {[-0.42, 0.42].map((x) => (
-        <mesh key={x} geometry={stringGeo} position={[x, -0.45, 0]}>
+        <mesh key={x} geometry={stringGeo} position={[x, -0.6 / (narrow ? 0.8 : 0.9), 0]} scale={[1, 1.2 / (narrow ? 0.8 : 0.9), 1]}>
           <meshStandardMaterial color="#6e5a44" roughness={0.9} />
         </mesh>
       ))}
-      <mesh position={[0, -0.9 - 0.06, 0]} material={mats}>
+      <mesh position={[0, -1.2 / (narrow ? 0.8 : 0.9), 0]} material={mats}>
         <boxGeometry args={[1.12, 0.4, 0.045]} />
       </mesh>
     </group>
@@ -193,8 +201,8 @@ function Garments({ products, narrow }: { products: Product[]; narrow: boolean }
       turn.scale.setScalar(L.scale);
       if (sh) {
         sh.position.set(L.x, FLOOR_Y, L.z);
-        const w = 0.9 + 0.5 * (1 - Math.min(Math.abs(o), 1));
-        sh.scale.set(w, 1, 0.5);
+        const w = 1.0 + 0.6 * (1 - Math.min(Math.abs(o), 1));
+        sh.scale.set(w, 1, 1.1);
       }
     }
   });

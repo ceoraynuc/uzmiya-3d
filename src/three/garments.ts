@@ -37,31 +37,31 @@ interface BottomSpec {
 
 const SPECS: Record<GarmentType, TopSpec | BottomSpec> = {
   camp: {
-    kind: 'top', halfW: 0.5, sY: -0.17, neckW: 0.11, neckDrop: 0.1, hemY: -1.3, hemCurve: 0, slope: 0.08, armhole: 0.34,
-    sleeve: { L: 0.36, w0: 0.38, w1: 0.34, angle: 0.95, long: false }, collar: 'camp', buttons: 5,
+    kind: 'top', halfW: 0.48, sY: -0.17, neckW: 0.11, neckDrop: 0.1, hemY: -1.5, hemCurve: 0, slope: 0.08, armhole: 0.34,
+    sleeve: { L: 0.4, w0: 0.38, w1: 0.34, angle: 0.72, long: false }, collar: 'camp', buttons: 5,
   },
   shirt: {
-    kind: 'top', halfW: 0.44, sY: -0.17, neckW: 0.09, neckDrop: 0.07, hemY: -1.4, hemCurve: 0.09, slope: 0.08, armhole: 0.3,
-    sleeve: { L: 1.08, w0: 0.28, w1: 0.19, angle: 0.13, long: true }, collar: 'point', buttons: 7,
+    kind: 'top', halfW: 0.44, sY: -0.17, neckW: 0.09, neckDrop: 0.07, hemY: -1.58, hemCurve: 0.09, slope: 0.08, armhole: 0.3,
+    sleeve: { L: 1.25, w0: 0.28, w1: 0.19, angle: 0.13, long: true }, collar: 'point', buttons: 7,
   },
   polo: {
-    kind: 'top', halfW: 0.48, sY: -0.17, neckW: 0.1, neckDrop: 0.08, hemY: -1.24, hemCurve: 0, slope: 0.08, armhole: 0.33,
-    sleeve: { L: 0.32, w0: 0.36, w1: 0.32, angle: 0.92, long: false }, collar: 'polo', buttons: 2,
+    kind: 'top', halfW: 0.46, sY: -0.17, neckW: 0.1, neckDrop: 0.08, hemY: -1.42, hemCurve: 0, slope: 0.08, armhole: 0.33,
+    sleeve: { L: 0.36, w0: 0.36, w1: 0.32, angle: 0.7, long: false }, collar: 'polo', buttons: 2,
   },
   jersey: {
-    kind: 'top', halfW: 0.46, sY: -0.17, neckW: 0.12, neckDrop: 0.2, hemY: -1.22, hemCurve: 0, slope: 0.09, armhole: 0.32,
-    sleeve: { L: 0.34, w0: 0.35, w1: 0.31, angle: 0.92, long: false }, collar: 'vneck', buttons: 0,
+    kind: 'top', halfW: 0.46, sY: -0.17, neckW: 0.12, neckDrop: 0.2, hemY: -1.4, hemCurve: 0, slope: 0.09, armhole: 0.32,
+    sleeve: { L: 0.38, w0: 0.35, w1: 0.31, angle: 0.7, long: false }, collar: 'vneck', buttons: 0,
   },
   knitpolo: {
-    kind: 'top', halfW: 0.46, sY: -0.17, neckW: 0.1, neckDrop: 0.1, hemY: -1.3, hemCurve: 0, slope: 0.09, armhole: 0.3,
-    sleeve: { L: 1.05, w0: 0.28, w1: 0.17, angle: 0.12, long: true }, collar: 'polo', buttons: 0,
+    kind: 'top', halfW: 0.46, sY: -0.17, neckW: 0.1, neckDrop: 0.1, hemY: -1.46, hemCurve: 0, slope: 0.09, armhole: 0.3,
+    sleeve: { L: 1.2, w0: 0.28, w1: 0.17, angle: 0.12, long: true }, collar: 'polo', buttons: 0,
   },
   knit: {
-    kind: 'top', halfW: 0.47, sY: -0.17, neckW: 0.12, neckDrop: 0.08, hemY: -1.28, hemCurve: 0, slope: 0.09, armhole: 0.3,
-    sleeve: { L: 1.05, w0: 0.29, w1: 0.17, angle: 0.12, long: true }, collar: 'crew', buttons: 0,
+    kind: 'top', halfW: 0.47, sY: -0.17, neckW: 0.12, neckDrop: 0.08, hemY: -1.44, hemCurve: 0, slope: 0.09, armhole: 0.3,
+    sleeve: { L: 1.2, w0: 0.29, w1: 0.17, angle: 0.12, long: true }, collar: 'crew', buttons: 0,
   },
-  trousers: { kind: 'bottom', waistW: 0.36, hipW: 0.4, hemW: 0.42, innerHem: 0.035, crotchY: -0.85, hemY: -2.05, top: -0.2 },
-  sweatpants: { kind: 'bottom', waistW: 0.37, hipW: 0.42, hemW: 0.36, innerHem: 0.05, crotchY: -0.88, hemY: -2.0, top: -0.2 },
+  trousers: { kind: 'bottom', waistW: 0.36, hipW: 0.4, hemW: 0.42, innerHem: 0.035, crotchY: -0.9, hemY: -2.3, top: -0.2 },
+  sweatpants: { kind: 'bottom', waistW: 0.37, hipW: 0.42, hemW: 0.36, innerHem: 0.05, crotchY: -0.92, hemY: -2.25, top: -0.2 },
 };
 
 function topOutline(s: TopSpec): P2[] {
@@ -107,6 +107,7 @@ interface TypeGeoms {
   collar?: THREE.BufferGeometry;
   pocket?: THREE.BufferGeometry;
   neckBand?: THREE.BufferGeometry;
+  neckInner?: THREE.BufferGeometry;
   spec: TopSpec | BottomSpec;
 }
 
@@ -180,6 +181,8 @@ function typeGeoms(type: GarmentType): TypeGeoms {
       );
     }
     const neckBand = new THREE.TorusGeometry(spec.neckW * 1.02, 0.022, 8, 24, Math.PI);
+    // inside of the back panel, seen through the neckline
+    const neckInner = new THREE.CircleGeometry(spec.neckW * 1.05, 20, Math.PI, Math.PI);
     let pocket: THREE.BufferGeometry | undefined;
     if (type === 'camp') {
       pocket = inflate(
@@ -193,7 +196,7 @@ function typeGeoms(type: GarmentType): TypeGeoms {
         { res: 0.012, depth: 0.01, edge: 0.03 },
       );
     }
-    out = { body, sleeve, collar, neckBand, pocket, spec };
+    out = { body, sleeve, collar, neckBand, neckInner, pocket, spec };
   } else {
     const s = spec;
     const sweat = type === 'sweatpants';
@@ -272,6 +275,7 @@ interface ProductMats {
   back: THREE.Material;
   sleeve?: THREE.Material;
   trim: THREE.Material;
+  inner: THREE.Material;
 }
 const matCache = new Map<string, ProductMats>();
 
@@ -313,7 +317,8 @@ function productMats(p: Product, g: TypeGeoms): ProductMats {
     normalScale: new THREE.Vector2(0.3, 0.3),
     side: THREE.DoubleSide,
   });
-  const m = { front, back, sleeve, trim };
+  const inner = new THREE.MeshStandardMaterial({ color: shadeColor(p.color, -0.12), roughness: 0.95, side: THREE.DoubleSide });
+  const m = { front, back, sleeve, trim, inner };
   matCache.set(p.id, m);
   return m;
 }
@@ -375,11 +380,15 @@ export function buildGarment(p: Product): THREE.Group {
     for (const side of [-1, 1]) {
       const sl = new THREE.Mesh(g.sleeve!, [m.sleeve!, m.sleeve!]);
       const ang = s.sleeve.angle;
-      sl.position.set(side * (s.halfW - (s.sleeve.long ? 0.06 : 0.1)), s.sY - s.slope - (s.sleeve.long ? 0.02 : 0.05), s.sleeve.long ? 0.015 : 0.0);
+      sl.position.set(side * (s.halfW - (s.sleeve.long ? 0.06 : 0.1)), s.sY - s.slope - (s.sleeve.long ? 0.07 : 0.05), s.sleeve.long ? 0.015 : 0.0);
       sl.rotation.z = side * ang;
       if (side < 0) sl.scale.x = -1;
       root.add(sl);
     }
+    const inner = new THREE.Mesh(g.neckInner!, m.inner);
+    inner.scale.set(1, (s.neckDrop + 0.03) / (s.neckW * 1.05), 1);
+    inner.position.set(0, s.sY + 0.01, -0.035);
+    root.add(inner);
     // collar back band (visible behind the neckline)
     const band = new THREE.Mesh(g.neckBand!, s.collar === 'crew' || s.collar === 'vneck' ? m.trim : m.trim);
     band.rotation.x = Math.PI / 2;
