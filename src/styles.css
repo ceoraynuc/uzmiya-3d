@@ -1242,6 +1242,10 @@ ul.sr-only:focus-within button {
   .pm-image {
     height: 32vh;
     flex: none;
+    overflow: hidden;
+  }
+  .pm-image img {
+    max-height: 32vh;
   }
   .pm-info {
     padding: 18px 20px max(20px, env(safe-area-inset-bottom));
