@@ -1,6 +1,6 @@
 # UZMIYA 3D: progress
 
-Last updated: 7 Dec 2026 (first build run). Legend: ✅ done and tested · 🚧 partly done · ⬜ not done.
+Last updated: 8 Dec 2026 (audit run). Legend: ✅ done and tested · 🚧 partly done · ⬜ not done.
 
 Tested with Playwright (headless Chromium, software WebGL) against the production build at
 **1440×900** and **390×844**: 18/18 automated checks pass at both sizes, with no console errors
@@ -19,12 +19,12 @@ checkout validation, confirmation with order number, cart cleared, localStorage 
 ## Browsing
 - ✅ Drag (mouse) with inertia
 - ✅ Touch swipe (tested with CDP touch events at 390×844)
-- 🚧 Mouse wheel / trackpad: implemented, not covered by the automated test
+- ✅ Mouse wheel / trackpad (tested Dec 8)
 - ✅ Arrow keys
 - ✅ ‹ › buttons
-- 🚧 Click a side garment to centre it / click centre to open: implemented with R3F events, not covered by the automated test
-- 🚧 Auto-play + pause/play: implemented; pause button toggles; auto-advance seen in early screenshots, not asserted by a test
-- 🚧 360° "3D" spin button: implemented, not visually verified
+- ✅ Click a side garment to centre it / click centre to open (tested Dec 8)
+- ✅ Auto-play + pause/play (tested Dec 8: advances when on, holds when paused)
+- ✅ 360° "3D" spin button (checked in a screenshot Dec 8)
 - ✅ Name, price (Rs), black View pill under the centred item
 
 ## Product modal
@@ -50,12 +50,12 @@ checkout validation, confirmation with order number, cart cleared, localStorage 
 - ✅ Validation with inline errors, focus on first error, errors clear as you fix them
 - ✅ Order summary, delivery (Rs 250, free from Rs 10,000)
 - ✅ Confirmation screen with order number, demo banners on both screens
-- 🚧 Card-payment path: validation written, not covered by the automated test
+- ✅ Card-payment path (demo): errors for empty card/expiry/CVC, then confirmation (tested Dec 8)
 
 ## Other
 - ✅ Category chips (All / Women / Men / Shirts / Polos & Jerseys / Knitwear / Trousers)
-- 🚧 Search: implemented (name, colour, fabric, type), not covered by the automated test
-- 🚧 Wishlist filter (heart in top bar): implemented, not covered by the automated test
+- ✅ Search (tested Dec 8: "knit" shows only knitwear)
+- ✅ Wishlist filter (tested Dec 8)
 - ✅ Loading screen
 - ✅ 18 products (8 Women, 10 Men) in `src/data/products.ts`, 8 procedural garment types with original prints (truck-art border, line art, crescent, script, jersey number, pinstripe, stripes, paisley)
 - 🚧 Optional real photo cut-outs (`images`): code path written and documented, **not tested** (no photos yet)
@@ -63,7 +63,7 @@ checkout validation, confirmation with order number, cart cleared, localStorage 
 ## Accessibility
 - ✅ Focus rings, aria labels, dialogs with focus trap + Escape (nested size guide handled)
 - ✅ Live region announcements, screen-reader product list (visible on keyboard focus), skip link
-- 🚧 Reduced motion: respected in code (no sway, no auto-play, CSS animations off); not tested with an emulated preference
+- ✅ Reduced motion (tested Dec 8 with emulated preference: auto-play off, no errors)
 - ⬜ Not checked with a real screen reader
 
 ## Performance
@@ -91,3 +91,11 @@ checkout validation, confirmation with order number, cart cleared, localStorage 
 3. Test 2: neckline gap, autoplay made screenshots flaky → inner neck panel, `?autoplay=0`.
 4. Test 3 (full flow desktop + phone): 18/18 pass; bottom-sheet image overflowed text on phone → fixed.
 5. Deploy: Pages API blocked → switched workflow to `gh-pages` branch; run succeeds, Pages needs enabling by hand.
+
+## Loop log
+| Loop | Date | What changed | Result |
+|---|---|---|---|
+| 1 | 7 Dec | First build: scene, modal, cart, checkout, media | 18/18 checks pass at 1440×900 and 390×844 |
+| 2 | 8 Dec | Audit: tested every 🚧 item (wheel, click-to-centre, auto-play, spin, search, wishlist filter, card path, reduced motion) with `scripts/check-extra-features.cjs` | All pass, no console errors. Only open item: GitHub Pages switch (needs Rayyan) |
+
+Still open (not code): real screen-reader test, FPS on a real phone, real product photos, and **turning on GitHub Pages** (Settings → Pages → Deploy from a branch → `gh-pages` / root). Rechecked Dec 8: the site still returns 404 and the Pages API is blocked for automation.
