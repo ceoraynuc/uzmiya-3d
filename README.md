@@ -100,3 +100,6 @@ media/                 screenshots (desktop, phone) and a screen recording of th
 
 Design reference: branch `docs/design-reference` (`DESIGN_BRIEF.md` and frames). The layout and
 interactions follow that recording; all branding, prints and products are UZMIYA's own.
+
+## Hosting
+One-click git import on Vercel, Netlify, Railway, Wasmer or Render: see [HOSTING.md](HOSTING.md).
