@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ceoraynuc.github.io/uzmiya-3d/sitemap.xml
