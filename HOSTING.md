@@ -13,3 +13,8 @@ This is a static Vite + React site. Every host below detects it from the repo by
 
 The site is built for the root path (`/`). Only GitHub Pages builds with `BASE_PATH=/uzmiya-3d/` (set in the workflow).
 Local: `npm ci && npm run build && npm start` → http://localhost:3000
+
+## SEO and Google
+- Full `<head>`: title, description, canonical, Open Graph + X cards (`/og.jpg`, 1200x630 real screenshot), icons, JSON-LD structured data.
+- `robots.txt` + `sitemap.xml` are generated at build time by `seo.ts`, with the site's real address: `SITE_URL` (set it for a custom domain) → Vercel production domain → Railway domain → GitHub Pages.
+- After hosting: add the site in Google Search Console (URL prefix), verify, submit `sitemap.xml`, and request indexing.

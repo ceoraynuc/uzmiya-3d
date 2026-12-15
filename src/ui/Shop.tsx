@@ -29,6 +29,7 @@ export function TopBar() {
 
   return (
     <header className="topbar">
+      <h1 className="sr-only">UZMIYA: contemporary fashion from Pakistan</h1>
       <nav className="chips" aria-label="Filter products">
         {FILTERS.filter((f) => f.id !== 'wishlist').map((f) => (
           <button
